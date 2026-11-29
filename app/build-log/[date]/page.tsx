@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import Container from '@/components/Container'
 import Prose from '@/components/Prose'
 import AilBadge from '@/components/AilBadge'
@@ -9,7 +10,9 @@ export async function generateStaticParams() {
 }
 
 export default async function BuildLogPage({ params }: { params: { date: string } }) {
-  const log = await getBuildLogByDate(params.date)
+  // A wrong or old date should be a plain 404, not a server error.
+  const log = await getBuildLogByDate(params.date).catch(() => null)
+  if (!log) notFound()
 
   return (
     <section className="border-t border-zinc-900">

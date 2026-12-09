@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brass Menagerie — an emporium of curious, hand-made impossibilities</title>
+<meta name="description" content="Thirty curious objects, hand-made in small workshops: bottled thunderheads, apology clocks, everbloom moss and a compass that points to home.">
+<meta name="theme-color" content="#12100e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/views.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#shelves">Skip to the shelves</a>
+<p class="display-note" id="display-note" hidden>
+  <b>Display copy.</b> A local AI model built this whole shop, front and back, in one afternoon on a single RTX 3080.
+  It is here to look at: nothing is sold, and nothing you type is kept.
+  From <a href="https://wallykroeker.com/">wallykroeker.com</a>.
+</p>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#/" aria-label="The Brass Menagerie, home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <circle cx="20" cy="20" r="17" class="mk-ring"/>
+          <circle cx="20" cy="20" r="11" class="mk-ring mk-ring--thin"/>
+          <circle cx="20" cy="20" r="3.4" class="mk-core"/>
+          <circle cx="20" cy="3" r="2.1" class="mk-dot"/>
+          <circle cx="31" cy="20" r="1.6" class="mk-dot mk-dot--dim"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>The Brass Menagerie</strong>
+        <em>curios &amp; impossibilities · est. 1897</em>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#/#shelves" data-nav="shop">Shelves</a>
+      <a href="#/ledger" data-nav="ledger">The Ledger</a>
+      <a href="#/#departments" data-nav="departments">Departments</a>
+      <a href="#/about" data-nav="about">The Menagerie</a>
+    </nav>
+
+    <div class="topbar__tools">
+      <button class="icon-btn" id="search-toggle" aria-expanded="false" aria-controls="search-bar" title="Search the shelves ( / )">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>
+        <span class="sr-only">Search</span>
+      </button>
+      <button class="icon-btn" id="basket-jump" title="Your basket" aria-label="Your basket">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path d="M9.2 8V6.4a2.8 2.8 0 0 1 5.6 0V8"/></svg>
+        <span class="sr-only">Basket</span>
+      </button>
+      <button class="cart-btn" id="cart-open" aria-label="Open your basket">
+        <span>Basket</span>
+        <b class="cart-btn__count" id="cart-count" data-count="0">0</b>
+      </button>
+    </div>
+  </div>
+
+  <form class="searchbar" id="search-bar" role="search" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>
+    <input id="search-input" type="search" placeholder="Search thirty curious objects — try “rain”, “brass”, “gift”…" autocomplete="off" aria-label="Search products">
+    <button type="submit" class="btn btn--ghost">Search the shelves</button>
+  </form>
+</header>
+
+<main id="app">
+  <div id="view-home">
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Open since 1897 · three floors above a chandlery</p>
+          <h1>Objects that<em> should not work,</em><br>and do.</h1>
+          <p class="lede">
+            The Brass Menagerie keeps thirty oddities in stock: a bottled thunderhead that
+            reassembles itself by morning, a clock that loses four minutes an hour on purpose,
+            and a moss that flowers at 2 a.m. Everything is made by hand in small workshops,
+            and everything arrives with notes written by the person who made it.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#/#shelves">Browse the shelves</a>
+            <a class="btn btn--ghost" href="#/#departments">Six departments</a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Objects in stock</dt><dd data-stat="products">—</dd></div>
+            <div><dt>Departments</dt><dd>6</dd></div>
+            <div><dt>Made by hand</dt><dd>100%</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="orrery">
+            <span class="orrery__sun"></span>
+            <span class="orrery__ring orrery__ring--1"><i></i></span>
+            <span class="orrery__ring orrery__ring--2"><i></i></span>
+            <span class="orrery__ring orrery__ring--3"><i></i></span>
+            <span class="orrery__base"></span>
+          </div>
+          <p class="hero__caption">Desk Orrery, Three Planets — <b>$210</b></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Free shipping over $120</span><span class="ticker__sep">·</span>
+        <span>Packed in wood wool and a hand-written card</span><span class="ticker__sep">·</span>
+        <span>Code <b>ODDHARBOR10</b> — 10% off</span><span class="ticker__sep">·</span>
+        <span>Repairs for life, no receipt required</span><span class="ticker__sep">·</span>
+        <span>Free shipping over $120</span><span class="ticker__sep">·</span>
+        <span>Packed in wood wool and a hand-written card</span><span class="ticker__sep">·</span>
+        <span>Code <b>ODDHARBOR10</b> — 10% off</span><span class="ticker__sep">·</span>
+        <span>Repairs for life, no receipt required</span><span class="ticker__sep">·</span>
+      </div>
+    </div>
+
+    <section class="departments" id="departments">
+      <div class="section-head">
+        <h2>Six departments</h2>
+        <p>Everything we sell is filed somewhere, though the filing is not always sensible.</p>
+      </div>
+      <div class="departments__grid" id="departments-grid"></div>
+    </section>
+
+    <section class="featured" id="featured">
+      <div class="section-head">
+        <h2>From the workshop bench</h2>
+        <p>Eight objects the makers keep arguing about.</p>
+      </div>
+      <div class="featured__row" id="featured-row"></div>
+    </section>
+
+    <section class="shop" id="shelves">
+      <div class="section-head section-head--row">
+        <div>
+          <h2>The shelves</h2>
+          <p id="result-count" class="muted">Loading the catalogue…</p>
+        </div>
+        <div class="toolbar" id="toolbar">
+          <label class="field">
+            <span>Sort</span>
+            <select id="sort-select">
+              <option value="featured">Workshop favourites</option>
+              <option value="newest">Newest arrivals</option>
+              <option value="priceAsc">Price, low to high</option>
+              <option value="priceDesc">Price, high to low</option>
+              <option value="rating">Best reviewed</option>
+              <option value="name">A to Z</option>
+            </select>
+          </label>
+          <label class="field field--range">
+            <span>Up to <b id="price-cap">$210</b></span>
+            <input type="range" id="price-range" min="18" max="210" value="210" step="1">
+          </label>
+          <button class="btn btn--ghost btn--sm" id="clear-filters" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="chips" id="category-chips"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="grid-empty" hidden>
+        <p><b>Nothing on that shelf.</b></p>
+        <p class="muted">Try another department, or search for “rain”, “brass” or “gift”.</p>
+      </div>
+    </section>
+
+    <section class="promise" id="promise">
+      <article><h3>Made by someone, somewhere</h3>
+        <p>Thirty workshops across nineteen countries. Every object carries the name of its maker and the town it came from.</p></article>
+      <article><h3>Repaired for life</h3>
+        <p>Send it back and we will mend it — no receipt, no argument. Three of our clocks are older than the people who bought them.</p></article>
+      <article><h3>Packed by hand</h3>
+        <p>Wood wool, a felt liner and a card written by whoever packed it. Sometimes that is a mild apology.</p></article>
+      <article><h3>Stock you can see</h3>
+        <p>The shelf count on this page is the real number from our database. When it says two, there are two.</p></article>
+    </section>
+  </div>
+
+  <div id="view-dynamic" hidden></div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <strong>The Brass Menagerie</strong>
+      <p>14 Harbour Lane, Odd Harbour. Open Thursday to Sunday, and by appointment when the weather works out.</p>
+      <form class="footer__form" id="newsletter" data-full-shop>
+        <input type="email" required placeholder="you@somewhere" aria-label="Email for the letterpress dispatch">
+        <button class="btn btn--primary btn--sm" type="submit">Send me the dispatch</button>
+      </form>
+      <p class="footer__note" data-full-shop>One letter a season, printed and posted. Nothing else, ever.</p>
+    </div>
+    <nav class="footer__cols" aria-label="Footer">
+      <div><h4>Departments</h4><ul id="footer-departments"></ul></div>
+      <div><h4>The shop</h4>
+        <ul>
+          <li><a href="#/#shelves">All shelves</a></li>
+          <li><a href="#/#featured">Workshop bench</a></li>
+          <li><a href="#/ledger">Live ledger</a></li>
+          <li><a href="#/about">The Menagerie</a></li>
+          <li><a href="#/#promise">Our promises</a></li>
+        </ul></div>
+      <div><h4>For the curious</h4>
+        <ul>
+          <li><a href="/api/health">API health</a></li>
+          <li><a href="/api/products">/api/products</a></li>
+          <li><a href="/api/stats">/api/stats</a></li>
+          <li><a href="#/ledger">Stock &amp; orders</a></li>
+        </ul></div>
+    </nav>
+  </div>
+  <div class="footer__base">
+    <span>© 1897–<span id="year"></span> The Brass Menagerie. A fictional shop, built for the love of it.</span>
+    <span>No real objects were harmed. Prices in US dollars.</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your basket" aria-hidden="true" hidden>
+  <header class="drawer__head">
+    <h2>Your basket</h2>
+    <button class="icon-btn" id="drawer-close" aria-label="Close basket">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <div class="drawer__body" id="drawer-body"></div>
+  <footer class="drawer__foot" id="drawer-foot"></footer>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

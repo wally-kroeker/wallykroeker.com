@@ -34,3 +34,6 @@ MEMORY/
 /public/pf/
 # Post video files: too large for git, placed on the server directly
 /public/video/blog/*.mp4
+
+# Brass Menagerie display copy: the SQLite file is rebuilt from the seed on every start
+/apps/localmodeltest/data/

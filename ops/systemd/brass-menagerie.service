@@ -1,0 +1,26 @@
+[Unit]
+Description=The Brass Menagerie (display copy at wallykroeker.com/localmodeltest)
+After=network.target
+
+[Service]
+Type=simple
+User=docker
+WorkingDirectory=/home/docker/wallykroeker.com/apps/localmodeltest
+Environment=MENAGERIE_PUBLIC=1
+Environment=SHOP_BASE=/localmodeltest
+Environment=SHOP_HOST=127.0.0.1
+Environment=SHOP_PORT=4173
+Environment=QUIET=1
+# Rebuild the catalogue from the seed on every start. Display mode writes nothing, so this only
+# guarantees a clean database after a deploy or a restart.
+ExecStartPre=/home/docker/.nvm/versions/node/v22.18.0/bin/node --disable-warning=ExperimentalWarning server/seed.js --force
+ExecStart=/home/docker/.nvm/versions/node/v22.18.0/bin/node --disable-warning=ExperimentalWarning server/index.js
+Restart=on-failure
+RestartSec=5
+MemoryMax=256M
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Views: product detail, checkout, order confirmation, ledger
+   ========================================================================== */
+
+.page { position: relative; z-index: 2; max-width: var(--maxw); margin: 0 auto; padding: clamp(24px, 4vw, 48px) var(--gutter) 90px; }
+
+.crumbs { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); margin-bottom: 22px; flex-wrap: wrap; }
+.crumbs a:hover { color: var(--brass-bright); }
+.crumbs span { opacity: 0.5; }
+
+/* ---------------------------------------------------------------- product */
+.detail { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.detail__stage { position: sticky; top: 92px; display: grid; gap: 14px; }
+
+.stage {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line); border-radius: 20px;
+  background:
+    radial-gradient(120% 90% at 22% 12%, var(--art-a, #2a221b), transparent 62%),
+    linear-gradient(155deg, var(--art-b, #191512), #0e0c0a);
+  display: grid; place-items: center;
+  box-shadow: var(--shadow-lg);
+}
+.stage::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(70% 60% at 50% 120%, rgba(216, 162, 74, 0.14), transparent 70%);
+}
+.stage__glyph { width: 52%; color: var(--art-ink, var(--brass-bright)); filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6)); animation: float 9s ease-in-out infinite; }
+.stage__glyph svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+.stage__orbit { position: absolute; inset: 8%; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 50%; animation: spin 34s linear infinite; }
+.stage__orbit::before { content: ""; position: absolute; top: -5px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: rgba(244, 236, 224, 0.65); }
+.stage__badge {
+  position: absolute; z-index: 3; top: 16px; left: 16px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(12, 10, 9, 0.7); border: 1px solid var(--line-strong);
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass-bright);
+}
+.stage__specs {
+  position: absolute; z-index: 3; right: 16px; bottom: 16px;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em;
+  color: rgba(244, 236, 224, 0.55);
+}
+
+.detail h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); margin-bottom: 0.2em; }
+.detail__tagline { font-size: 1.08rem; color: var(--brass-bright); font-family: var(--display); font-style: italic; margin-bottom: 18px; }
+.detail__price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.detail__price .price { font-size: 2.1rem; }
+.detail__save { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; background: rgba(217, 138, 123, 0.16); color: var(--rose); border: 1px solid rgba(217, 138, 123, 0.35); }
+.detail__meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.84rem; color: var(--muted); margin: 14px 0 22px; }
+.detail__meta b { color: var(--cream-dim); font-weight: 500; }
+.detail__desc { color: var(--cream-dim); }
+.detail__desc p { max-width: 62ch; }
+
+/* From the workshop files — collapsible lore on product pages */
+.lore, .printcard {
+  max-width: 62ch; margin: 1.4rem 0 0;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.lore summary, .printcard summary {
+  cursor: pointer; padding: 0.7rem 1rem;
+  font-family: var(--font-display, inherit); font-size: 0.95rem;
+  letter-spacing: 0.04em; color: var(--brass, #c9a45c);
+  list-style: none;
+}
+.lore summary::before, .printcard summary::before { content: '▸ '; }
+.lore[open] summary::before, .printcard[open] summary::before { content: '▾ '; }
+.lore summary::-webkit-details-marker, .printcard summary::-webkit-details-marker { display: none; }
+.lore__body, .printcard .lore__body {
+  padding: 0.2rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--cream-dim); font-size: 0.95rem;
+}
+.lore__body p { max-width: 62ch; }
+.lore__file {
+  margin-top: 0.9rem; padding-top: 0.7rem;
+  border-top: 1px dashed var(--line);
+  font-style: italic; opacity: 0.85; font-size: 0.9rem;
+}
+
+.buybox {
+  margin: 24px 0; padding: 18px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.03), transparent);
+  display: grid; gap: 14px;
+}
+.buybox__row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.buybox__note { font-size: 0.8rem; color: var(--muted); }
+
+.specs { width: 100%; border-collapse: collapse; margin: 10px 0 0; font-size: 0.9rem; }
+.specs th, .specs td { text-align: left; padding: 9px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+.specs th { color: var(--muted); font-weight: 500; width: 42%; }
+.specs tr:last-child th, .specs tr:last-child td { border-bottom: 0; }
+
+.taglist { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.tag { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.75rem; color: var(--cream-dim); }
+
+/* ---------------------------------------------------------------- reviews */
+.reviews { margin-top: 40px; }
+.reviews__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.reviews__head h2 { margin: 0; font-size: 1.5rem; }
+.score { font-family: var(--display); font-size: 2.4rem; color: var(--brass-bright); line-height: 1; }
+.review {
+  padding: 16px 0; border-top: 1px dashed var(--line);
+  display: grid; gap: 6px;
+}
+.review__top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.review__author { font-weight: 600; font-size: 0.94rem; }
+.review__date { font-size: 0.76rem; color: var(--muted); margin-left: auto; }
+.review__title { font-family: var(--display); font-size: 1.02rem; color: var(--cream); }
+.review__body { color: var(--cream-dim); font-size: 0.92rem; margin: 0; }
+
+.review-form { margin-top: 26px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.02); }
+.review-form h3 { margin-bottom: 4px; }
+.review-form .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+.star-input { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
+.star-input input { position: absolute; opacity: 0; pointer-events: none; }
+.star-input label { cursor: pointer; font-size: 1.5rem; color: rgba(244, 236, 224, 0.22); transition: color 0.15s, transform 0.15s; }
+.star-input label:hover, .star-input label:hover ~ label,
+.star-input input:checked ~ label { color: var(--brass); }
+.star-input label:hover { transform: scale(1.12); }
+
+/* ---------------------------------------------------------------- form */
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+.form textarea { resize: vertical; min-height: 84px; font-family: inherit; }
+.form .row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.form__err { color: var(--rose); font-size: 0.86rem; min-height: 1.2em; }
+
+/* ---------------------------------------------------------------- order confirmation */
+.stamp-wrap { display: grid; place-items: center; padding: 26px 0 8px; }
+.stamp {
+  width: 132px; height: 132px; border-radius: 50%;
+  display: grid; place-items: center; text-align: center;
+  border: 2px dashed var(--brass);
+  color: var(--brass-bright);
+  font-family: var(--display); font-size: 0.86rem; letter-spacing: 0.1em; text-transform: uppercase;
+  animation: stamp 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
+  background: radial-gradient(circle, rgba(216, 162, 74, 0.12), transparent 70%);
+}
+@keyframes stamp { from { transform: scale(0.4) rotate(-24deg); opacity: 0; } }
+.receipt {
+  max-width: 720px; margin: 24px auto 0;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(170deg, var(--ink-700), var(--ink-800));
+  overflow: hidden;
+}
+.receipt__head { padding: 20px 22px; border-bottom: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+.receipt__head h1 { margin: 0; font-size: 1.5rem; }
+.receipt__num { font-family: var(--mono); font-size: 0.92rem; color: var(--brass-bright); letter-spacing: 0.06em; }
+.receipt table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.receipt td, .receipt th { padding: 11px 22px; border-bottom: 1px dashed var(--line); text-align: left; }
+.receipt th { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.receipt td:last-child, .receipt th:last-child { text-align: right; white-space: nowrap; }
+.receipt tr:last-child td { border-bottom: 0; }
+.receipt .grand td { font-family: var(--display); font-size: 1.16rem; color: var(--cream); }
+.receipt__foot { padding: 18px 22px; background: rgba(0, 0, 0, 0.25); display: flex; gap: 10px; flex-wrap: wrap; }
+.status-track { display: flex; gap: 6px; margin: 0 22px; padding: 16px 0 4px; flex-wrap: wrap; }
+.status-track span {
+  flex: 1; min-width: 84px; text-align: center;
+  padding: 7px 6px; border-radius: 999px;
+  font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.status-track span.is-on { border-color: var(--brass); color: #1b1204; background: linear-gradient(180deg, var(--brass-bright), var(--brass)); }
+
+/* ---------------------------------------------------------------- ledger */
+.ledger__head { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; margin-bottom: 26px; }
+.kpis { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 28px; }
+.kpi {
+  padding: 18px 20px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.035), transparent);
+}
+.kpi dt { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.kpi dd { margin: 8px 0 0; font-family: var(--display); font-size: 1.9rem; color: var(--brass-bright); font-variant-numeric: tabular-nums; }
+.kpi small { display: block; margin-top: 4px; font-size: 0.76rem; color: var(--muted); }
+
+.panel { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 24px; background: rgba(255, 255, 255, 0.012); }
+.panel__head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.panel__head h3 { margin: 0; font-size: 1.06rem; }
+.panel__head span { font-size: 0.8rem; color: var(--muted); }
+.table-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.88rem; }
+.table th {
+  text-align: left; padding: 10px 16px;
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.table td { padding: 11px 16px; border-bottom: 1px dashed var(--line); }
+.table tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover { background: rgba(216, 162, 74, 0.05); }
+.table td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--display); }
+.table .pill { padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; border: 1px solid var(--line-strong); color: var(--brass-bright); white-space: nowrap; }
+.pill--low { color: var(--brass-bright); border-color: rgba(216, 162, 74, 0.5); background: rgba(216, 162, 74, 0.1); }
+.pill--out { color: var(--rose); border-color: rgba(217, 138, 123, 0.5); background: rgba(217, 138, 123, 0.1); }
+.bar { height: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.07); overflow: hidden; min-width: 70px; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--brass-deep), var(--brass-bright)); }
+
+.ledger__note { font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
+.ledger__note code { font-family: var(--mono); font-size: 0.82em; color: var(--brass-bright); background: rgba(216, 162, 74, 0.1); padding: 1px 6px; border-radius: 5px; }
+
+@media (max-width: 900px) {
+  .detail { grid-template-columns: 1fr; }
+  .detail__stage { position: static; }
+  .form .row { grid-template-columns: 1fr; }
+}
+
+/* #/about — The Menagerie & Odd Harbour */
+.about__head { margin: 1.5rem 0 1rem; }
+.about__head h1 { margin: 0.3rem 0 0.4rem; }
+.about__lede { color: var(--brass); font-size: 1.15rem; margin: 0; }
+.about__prose { max-width: 66ch; }
+.about__prose p { color: var(--cream-dim); }
+.about__departments { margin: 2rem 0; }
+.about__grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; }
+.dept {
+  display: block; padding: 0.9rem 1rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  text-decoration: none; color: inherit;
+  background: rgba(0, 0, 0, 0.18);
+}
+.dept:hover { border-color: var(--line-strong); }
+.dept b { display: block; color: var(--brass-bright); margin-bottom: 0.25rem; }
+.dept span { color: var(--cream-dim); font-size: 0.9rem; }
+.about__file { max-width: 66ch; margin: 1.5rem 0; }
+.about__back { margin-top: 1.5rem; }
+
+/* print card on product pages (shares .lore chrome via grouped selectors) */
+.printcard summary { color: var(--brass-bright); }
+.printcard__note {
+  margin-top: 0.9rem; padding-top: 0.7rem;
+  border-top: 1px dashed var(--line);
+  font-style: italic; opacity: 0.85; font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- the public display copy */
+.display-note {
+  position: relative; z-index: 3; margin: 0; padding: 9px var(--gutter);
+  background: var(--ink-700); border-bottom: 1px solid var(--line-strong);
+  color: var(--cream-dim); font-size: .84rem; line-height: 1.5; text-align: center;
+}
+.display-note b { color: var(--brass-bright); font-weight: 600; letter-spacing: .02em; }
+.display-note a { color: var(--brass-bright); text-underline-offset: 3px; }
+[data-display] [data-full-shop] { display: none; }

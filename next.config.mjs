@@ -15,6 +15,16 @@ const nextConfig = {
         source: '/lisalearns',
         destination: '/lisalearns/index.html',
       },
+      // The Brass Menagerie: the storefront a local model built (apps/localmodeltest).
+      // A small Node + SQLite service on this host, display mode only. See ops/systemd/brass-menagerie.service
+      {
+        source: '/localmodeltest',
+        destination: 'http://127.0.0.1:4173/',
+      },
+      {
+        source: '/localmodeltest/:path*',
+        destination: 'http://127.0.0.1:4173/:path*',
+      },
     ];
   },
   async headers() {

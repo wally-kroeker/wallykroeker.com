@@ -1,0 +1,13 @@
+{
+  "name": "brass-menagerie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Brass Menagerie - an emporium of curious, hand-made impossibilities. Zero-dependency Node + SQLite storefront.",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning server/seed.js --force",
+    "reset": "rm -rf data && node --disable-warning=ExperimentalWarning server/seed.js --force"
+  }
+}

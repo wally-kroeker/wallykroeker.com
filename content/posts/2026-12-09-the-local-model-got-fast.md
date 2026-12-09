@@ -21,7 +21,7 @@ category: "AI"
 
 ---
 
-I have a desktop with an RTX 3080, 10 GB of video memory, and 62 GB of regular RAM. For most of this year, a model running on it was, in my words, kind of unusable.
+I have a desktop with an RTX 3080, 10 GB of video memory, and 64 GB of system RAM. For most of this year, a model running on it was, in my words, kind of unusable.
 
 Part of it was the answers. They were weaker than what I got from the cloud, though it could still do real work: when I asked it for a web version of Tetris, it built one. It just took a long time. And the waiting was the bigger problem. In August, a 12,000-token prompt took about 40 seconds before the first word appeared. Every tool call an agent made stalled for 30 to 60 seconds. The model wrote about 21 tokens a second, which is fine for reading, but the pauses before each step made agents feel broken. Ollama also dropped streamed tool calls, which ruled it out for agent work altogether.
 

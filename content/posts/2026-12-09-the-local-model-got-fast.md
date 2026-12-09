@@ -21,7 +21,7 @@ category: "AI"
 
 ---
 
-I have a desktop with an RTX 3080, 10 GB of video memory, and 64 GB of system RAM. For most of this year, a model running on it was, in my words, kind of unusable.
+I have a desktop with an RTX 3080, 10 GB of video memory, and 64 GB of system RAM. For most of this year the model running on it was Qwen3, and it was, in my words, kind of unusable.
 
 Part of it was the answers. They were weaker than what I got from the cloud, though it could still do real work: when I asked it for a web version of Tetris, it built one. It just took a long time. And the waiting was the bigger problem. In August, a 12,000-token prompt took about 40 seconds before the first word appeared. Every tool call an agent made stalled for 30 to 60 seconds. The model wrote about 21 tokens a second, which is fine for reading, but the pauses before each step made agents feel broken. Ollama also dropped streamed tool calls, which ruled it out for agent work altogether.
 
@@ -55,8 +55,10 @@ Here's what I'd tell anyone trying this:
 - **Test tool calls, not just chat.** Streamed tool calls are where engines break quietly.
 - **Check what the engine talks to before you run it.** I read the Strata source for anything phoning home. I found no telemetry, only downloads for engine updates and model files, and the running container made no outbound connections.
 - **Expect to fight the details.** Strata came up without pictures and didn't say why. It wanted a separate picture-reader file that wasn't in my model folder, so it quietly turned vision off until I added it. One download fixed it, with no cost in speed.
-- **Know the hardware limit.** Strata needs a graphics card, or a Mac with Apple Silicon. On a CPU-only machine, I don't know of a win like this.
+- **Know the hardware limit.** Strata needs a graphics card, or a Mac with Apple Silicon. We tested it on a CPU-only machine too, and there was no real win there.
 
-Is it as good as the cloud? I'll give you my honest impression, not a benchmark. For the work I give it, it feels close to the Opus I was using at the start of 2026. Run your own tests before you trust mine.
+Is it as good as the cloud? I'll give you my honest impression, not a benchmark. For the work I give it, Qwen4 feels like the Opus I was using at the start of 2026. Run your own tests before you trust mine.
 
 What strikes me most is how little the hardware changed. Same card, same memory, same machine. The software finally used what was already there. When the first long prompt came back in a few seconds instead of a minute, my reaction was, "that is so much faster."
+
+The day-by-day version is in the [December 9 build log](/build-log/2026-12-09).

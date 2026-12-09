@@ -3,6 +3,9 @@
 import { glyph, icon } from './glyphs.js';
 import { money, stockLabel, starRow } from './format.js';
 
+/* Product photos sit beside the js folder, wherever the shop is mounted. */
+const PHOTOS = new URL('../img/products/', import.meta.url).pathname;
+
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -31,6 +34,9 @@ export function plate(product, { size = 'card', flag = null } = {}) {
       ${rings}
       <span class="${cls}">${glyph(art.glyph || product.glyph || 'star')}</span>
       ${size === 'card' ? '<span class="plate__sheen"></span>' : ''}
+      ${product.slug ? `<img class="plate__photo" src="${PHOTOS}${encodeURIComponent(product.slug)}.webp"
+        alt="${esc(product.name)}${product.tagline ? ' — ' + esc(product.tagline) : ''}"
+        loading="lazy" decoding="async" onerror="this.remove()">` : ''}
       ${flag ? `<span class="plate__flag${flag.sale ? ' plate__flag--sale' : ''}${flag.out ? ' plate__flag--out' : ''}">${esc(flag.text)}</span>` : ''}
       ${size === 'stage' ? `<span class="stage__specs">${esc(product.sku)} · ${esc(product.madeIn || '')}</span>` : ''}
     </div>`;

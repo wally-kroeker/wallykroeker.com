@@ -40,3 +40,6 @@ MEMORY/
 
 # Hollowlight scores live only on the server; tracked, a deploy would reset them
 /data/hollowlight-scores.json*
+
+# Fair-Weather Cat scores live only on the server, for the same reason
+/data/fair-weather-cat-scores.json*

@@ -1,0 +1,215 @@
+.root {
+  --ink: #0b1230;
+  --snow: #edf2ff;
+  --frost: #b9c7ee;
+  --flame: #ffcf7d;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--snow);
+  font-family: var(--hl-text), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.45;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.root p, .root h1, .root h2, .root ol { margin: 0; padding: 0; }
+.root button { font: inherit; color: inherit; cursor: pointer; }
+.root :focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+.root:focus-visible { outline: none; }
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.game { transition: opacity 0.9s ease; }
+/* The tower fades at the end and leaves you with the sky you filled. */
+.root[data-screen='over'] .game { opacity: 0; }
+.root[data-screen='paused'] .game { opacity: 0.25; transition-duration: 0.15s; }
+
+/* Playing */
+.table {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 10px;
+  padding: max(10px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  grid-template: 'stats side' auto 'well well' 1fr 'pads pads' auto / 1fr auto;
+}
+.root[data-screen='title'] .table, .root[data-screen='over'] .table { visibility: hidden; }
+
+.stats { grid-area: stats; display: grid; grid-template-columns: auto auto 1fr; column-gap: 12px; align-items: center; align-content: center; padding-left: 6px; text-shadow: 0 1px 6px rgba(5, 9, 26, 0.85); }
+.score { grid-column: 1 / -1; font-family: var(--hl-display), sans-serif; font-size: 1.75rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.clock { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.6em; }
+.best { display: none; color: var(--frost); }
+
+.candles { display: flex; gap: 7px; height: 20px; align-items: flex-end; }
+.candles i { position: relative; width: 7px; height: 12px; border-radius: 2px; background: var(--snow); }
+.candles i::before { content: ''; position: absolute; left: 0; bottom: 100%; width: 7px; height: 9px; border-radius: 50% 50% 50% 50% / 70% 70% 35% 35%; background: var(--flame); box-shadow: 0 0 9px 2px rgba(255, 170, 70, 0.75); }
+.candles i[data-out] { height: 6px; background: #65739f; }
+.candles i[data-out]::before { display: none; }
+
+.well { grid-area: well; position: relative; min-height: 0; touch-action: none; }
+.say {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  width: max-content;
+  max-width: min(20rem, 82%);
+  transform: translate(-50%, 6px);
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 12px;
+  background: rgba(6, 10, 30, 0.88);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.say[data-on] { opacity: 1; transform: translate(-50%, 0); }
+
+.side { grid-area: side; display: flex; align-items: center; gap: 8px; }
+.queue { width: 136px; height: 54px; }
+.tools { display: flex; gap: 6px; }
+.tools button, .pads button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(14, 23, 60, 0.72);
+  box-shadow: inset 0 0 0 1.5px rgba(185, 199, 238, 0.32);
+}
+.tools button { width: 46px; height: 46px; }
+.tools button:nth-child(2) { display: none; }
+.tools svg { width: 24px; height: 24px; }
+
+.root[data-screen='paused'] .say { opacity: 0; }
+
+.pads { grid-area: pads; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 480px; width: 100%; justify-self: center; }
+.pads button { height: 64px; touch-action: none; }
+.pads button:active { background: rgba(255, 207, 125, 0.32); }
+.pads svg { width: 30px; height: 30px; }
+
+/* Title */
+.title {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: max(9vh, 2rem) 1.25rem 2rem;
+  text-align: center;
+}
+.wordmark { width: min(46rem, 100%); }
+.wordmark canvas { display: block; width: 100%; }
+.lede { max-width: 25rem; font-size: 1.15rem; text-wrap: balance; text-shadow: 0 1px 8px rgba(5, 9, 26, 0.9); }
+.go {
+  min-height: 56px;
+  padding: 0.5rem 2.4rem;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(#ffe9b8, #ffc568);
+  color: #3a1c06 !important;
+  font-family: var(--hl-display), sans-serif !important;
+  font-size: 1.25rem !important;
+  box-shadow: 0 0 34px rgba(255, 170, 70, 0.55), inset 0 -4px 0 rgba(190, 100, 20, 0.35);
+}
+.go:hover { background: linear-gradient(#fff3d2, #ffd184); }
+.go:active { transform: translateY(2px); }
+.controls { color: var(--snow); max-width: 44rem; line-height: 2; text-shadow: 0 1px 6px rgba(5, 9, 26, 0.9); }
+.controls span { white-space: nowrap; margin: 0 0.4rem; }
+.controls kbd { font: inherit; font-weight: 700; padding: 0.1rem 0.5rem; margin-right: 0.25rem; border-radius: 6px; background: rgba(9, 15, 42, 0.75); box-shadow: inset 0 0 0 1.5px rgba(185, 199, 238, 0.4); }
+.forTouch { display: none; line-height: 1.45; }
+.quiet { color: #d3dcf8; text-wrap: balance; }
+.home { margin-top: auto; padding: 0.6rem; color: var(--snow); text-decoration: underline; text-underline-offset: 4px; text-shadow: 0 1px 6px #050a1c; }
+
+.scores { list-style: none; width: min(21rem, 100%); border-radius: 14px; background: rgba(6, 10, 30, 0.72); padding: 0.5rem 0.9rem !important; font-variant-numeric: tabular-nums; }
+.scores li { display: grid; grid-template-columns: 1.6rem 3.2rem 1fr 5.2rem; padding: 0.22rem 0; text-align: right; }
+.scores li > :first-child, .scores li > b { text-align: left; }
+.scores li > :first-child, .scores li > :last-child { color: var(--frost); }
+
+/* Paused and finished */
+.panel { position: absolute; inset: 0; overflow-y: auto; display: grid; place-items: center; padding: 1rem; }
+.panel > div {
+  width: min(27rem, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.6rem 1.2rem;
+  text-align: center;
+  border-radius: 22px;
+  background: rgba(6, 10, 30, 0.82);
+}
+.panel[data-low] { align-items: end; animation: arrive 0.9s ease both; }
+.panel h2 { font-family: var(--hl-display), sans-serif; font-weight: 400; font-size: 1.35rem; line-height: 1.3; text-wrap: balance; }
+.final { font-family: var(--hl-display), sans-serif; font-size: 3rem; line-height: 1; color: var(--flame); font-variant-numeric: tabular-nums; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.row button, .sign button { min-height: 44px; padding: 0.4rem 0.95rem; border: 0; border-radius: 12px; background: rgba(120, 142, 205, 0.24); box-shadow: inset 0 0 0 1.5px rgba(185, 199, 238, 0.35); }
+.sign { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.sign input { width: 5.2rem; min-height: 44px; text-align: center; font: 700 1.15rem var(--hl-text), sans-serif; letter-spacing: 0.12em; color: var(--snow); background: rgba(3, 6, 20, 0.8); border: 1.5px solid rgba(185, 199, 238, 0.5); border-radius: 12px; user-select: text; -webkit-user-select: text; }
+.sign p { flex-basis: 100%; color: #ffc2ae; }
+@keyframes arrive { from { opacity: 0; } }
+
+@media (hover: none) and (pointer: coarse) {
+  .forKeys { display: none; }
+  .forTouch { display: block; }
+}
+
+@media (max-height: 700px) and (max-aspect-ratio: 11/10) {
+  .pads button { height: 54px; }
+}
+
+/* Stubby portrait screens have no gap under the well, so captions sit between the falling piece and the stack. */
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 11/10) {
+  .say { bottom: 42%; }
+}
+
+/* Wider than tall: the numbers move out to the sides of the well. */
+@media (min-aspect-ratio: 11/10) {
+  .table { grid-template: 'stats well side' auto 'pads well side' 1fr / 1fr minmax(0, calc((100vh - 48px) * 9 / 13)) 1fr; column-gap: 30px; padding-top: 24px; padding-bottom: 24px; }
+  .stats { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 10px; padding-top: 4px; }
+  .score { font-size: 2.6rem; }
+  .clock { font-size: 1.3rem; text-align: right; }
+  .best { display: block; }
+  .side { flex-direction: column; align-items: flex-start; justify-content: space-between; }
+  .queue { width: 124px; height: 320px; }
+  .tools button:nth-child(2) { display: grid; }
+  .pads { grid-template-columns: repeat(2, minmax(64px, 110px)); align-content: end; justify-content: end; }
+  /* Beside the well, clear of the falling piece. */
+  .say, .say[data-on] { left: auto; right: calc(100% + 30px); max-width: min(16rem, 22vw); transform: none; text-align: right; }
+}
+@media (min-aspect-ratio: 11/10) and (hover: hover) {
+  .pads { display: none; }
+}
+@media (min-aspect-ratio: 11/10) and (hover: none) {
+  .say, .say[data-on] { right: auto; left: calc(100% + 30px); text-align: left; }
+  .side { justify-content: flex-start; }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 560px) {
+  .table { grid-template-columns: 1fr minmax(0, calc((100vh - 24px) * 9 / 13)) 1fr; padding-top: 12px; padding-bottom: 12px; }
+  .stats { gap: 2px; }
+  .best { display: none; }
+  .score { font-size: 2rem; }
+  .queue { height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game, .say { transition: none; }
+  .panel[data-low] { animation: none; }
+}

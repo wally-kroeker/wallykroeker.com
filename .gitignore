@@ -37,3 +37,6 @@ MEMORY/
 
 # Brass Menagerie display copy: the SQLite file is rebuilt from the seed on every start
 /apps/localmodeltest/data/
+
+# Hollowlight scores live only on the server; tracked, a deploy would reset them
+/data/hollowlight-scores.json*

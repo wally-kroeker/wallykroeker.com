@@ -35,6 +35,19 @@ function SimpleProjectCard({
   )
 }
 
+const games = [
+  {
+    href: '/fair-weather-cat',
+    title: 'Fair-Weather Cat',
+    description: 'A one-button game about a cat who hates getting wet, a horse who loves it, and the storm right behind them.',
+  },
+  {
+    href: '/hollowlight',
+    title: 'Hollowlight',
+    description: 'A falling-block game where the holes are the point. Trap air in the snow, light it, and keep the longest night of the year lit until sunrise.',
+  },
+]
+
 export default async function ProjectsPage({
   searchParams,
 }: {
@@ -109,6 +122,25 @@ export default async function ProjectsPage({
                 description={p.description}
                 status={p.status}
               />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Games */}
+      {!activeCategory && (
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold mb-6 text-white">Games</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {games.map((g) => (
+              <a
+                key={g.href}
+                href={g.href}
+                className="block p-6 border border-zinc-800 rounded-xl bg-zinc-900/30 hover:border-zinc-700 transition group"
+              >
+                <h3 className="text-lg font-bold text-white mb-3 group-hover:text-blue-200 transition">{g.title}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{g.description}</p>
+              </a>
             ))}
           </div>
         </div>

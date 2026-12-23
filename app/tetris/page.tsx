@@ -1198,6 +1198,14 @@ export default function TetrisPage() {
                 <h1 className="text-3xl font-bold mb-4">ULTIMATE TETRIS</h1>
                 <p className="mb-1">Tap to start</p>
                 <p className="text-sm opacity-50 hidden lg:block">or press any key</p>
+                {/* Stop the click here, or the overlay starts a game under the link */}
+                <a
+                  href="/hollowlight"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-block mt-6 p-3 text-sm underline underline-offset-4"
+                >
+                  New game: Hollowlight &rarr;
+                </a>
               </div>
             </div>
           )}

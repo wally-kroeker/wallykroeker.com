@@ -19,8 +19,9 @@ export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
 CONTENT_REPO="${CONTENT_REPO:-/home/walub/projects/wallykroeker.com}"
 CONFIG_FILE="$CONTENT_REPO/.publishing-config.json"
 STATE_FILE="$(dirname "$0")/.build-log-state.json"
-N8N_WEBHOOK="${N8N_WEBHOOK:-https://n8n.vrexplorers.com/webhook/publishing-loop-test-wsl}"
-N8N_WEBHOOK_SECRET="${N8N_WEBHOOK_SECRET:-5d75bb3e84b7adcfc40f3011746fa4e74e4dbfc0501c56fd2eb14dedb455f241}"
+# Both must be set in the environment to send; there are no defaults.
+N8N_WEBHOOK="${N8N_WEBHOOK:-}"
+N8N_WEBHOOK_SECRET="${N8N_WEBHOOK_SECRET:-}"
 
 # Parse arguments
 DRY_RUN=false
@@ -254,6 +255,11 @@ fi
 # ============================================================================
 # Send to N8N and Capture Response
 # ============================================================================
+
+if [ -z "$N8N_WEBHOOK" ] || [ -z "$N8N_WEBHOOK_SECRET" ]; then
+  echo "ERROR: N8N_WEBHOOK and N8N_WEBHOOK_SECRET must both be set to send. Nothing was sent." >&2
+  exit 1
+fi
 
 echo "Sending to N8N webhook..."
 echo ""
